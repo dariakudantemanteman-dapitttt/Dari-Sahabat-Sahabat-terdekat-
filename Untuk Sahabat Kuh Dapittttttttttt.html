@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Dapittttttt 💙</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#60a5fa,#93c5fd);
+      background-size:400% 400%;
+      animation:bg 15s ease infinite;
+      color:white;
+      position:relative;
+    }
+
+    @keyframes bg{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* bunga biru banyak */
+    .flower{
+      position:absolute;
+      top:-60px;
+      font-size:22px;
+      animation:fall linear infinite;
+      opacity:0.9;
+      pointer-events:none;
+      filter:drop-shadow(0 0 6px rgba(255,255,255,0.5));
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(-60px) rotate(0deg);
+      }
+      100%{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* bintang */
+    .star{
+      position:absolute;
+      width:3px;
+      height:3px;
+      background:white;
+      border-radius:50%;
+      animation:twinkle 2s infinite ease-in-out;
+      opacity:0.7;
+    }
+
+    @keyframes twinkle{
+      0%,100%{
+        opacity:0.2;
+        transform:scale(1);
+      }
+      50%{
+        opacity:1;
+        transform:scale(2);
+      }
+    }
+
+    .box{
+      width:92%;
+      max-width:760px;
+      padding:40px;
+      border-radius:28px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.2);
+      box-shadow:0 12px 45px rgba(0,0,0,.35);
+      text-align:center;
+      z-index:10;
+      animation:show .9s ease;
+    }
+
+    @keyframes show{
+      from{
+        opacity:0;
+        transform:translateY(40px) scale(.95);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    h1{
+      margin-bottom:18px;
+      color:#dbeafe;
+      text-shadow:0 0 20px rgba(255,255,255,.9);
+      animation:glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px rgba(255,255,255,.5);
+      }
+      to{
+        text-shadow:0 0 25px rgba(255,255,255,1);
+      }
+    }
+
+    p{
+      line-height:1.8;
+      margin-bottom:14px;
+      font-size:1.05rem;
+    }
+
+    #playArea{
+      position:relative;
+      height:230px;
+      border:1px dashed rgba(255,255,255,.3);
+      border-radius:20px;
+      margin-top:15px;
+      background:rgba(255,255,255,.05);
+      overflow:hidden;
+    }
+
+    button{
+      position:absolute;
+      padding:12px 24px;
+      border:none;
+      border-radius:14px;
+      background:#2563eb;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.25s;
+      box-shadow:0 4px 12px rgba(0,0,0,.3);
+    }
+
+    button:hover{
+      background:#3b82f6;
+      transform:scale(1.08);
+    }
+
+    #letter{
+      display:none;
+    }
+
+    .letter-box{
+      margin-top:18px;
+      padding:20px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+    }
+
+    .heart{
+      font-size:55px;
+      margin-top:12px;
+      animation:beat 1s infinite;
+      filter:drop-shadow(0 0 12px rgba(59,130,246,.8));
+    }
+
+    @keyframes beat{
+      50%{transform:scale(1.2);}
+    }
+
+    .counter{
+      margin-top:10px;
+      font-size:1.2rem;
+      font-weight:bold;
+      color:#bfdbfe;
+    }
+
+    .footer{
+      margin-top:20px;
+      color:#dbeafe;
+    }
+
+    @media(max-width:600px){
+      .box{
+        padding:26px;
+      }
+
+      h1{
+        font-size:2rem;
+      }
+
+      p{
+        font-size:1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // bunga sangat banyak
+  for(let i=0;i<60;i++){
+    const f=document.createElement('div');
+    f.className='flower';
+    f.innerHTML=Math.random()>0.5?'🌸':'🩵';
+    f.style.left=Math.random()*100+'vw';
+    f.style.animationDuration=(5+Math.random()*10)+'s';
+    f.style.fontSize=(18+Math.random()*20)+'px';
+    document.body.appendChild(f);
+  }
+
+  // bintang berkilau
+  for(let i=0;i<50;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(s);
+  }
+</script>
+
+<!-- MINI GAME -->
+<div class="box" id="game">
+  <h1>🎮 Permainan Kecil 💙</h1>
+
+  <p>
+    Sebelum membuka surat untuk <strong>Dapittttttt</strong>,
+    ayo main sebentar 😊
+  </p>
+
+  <p>
+    Tangkap tombol hati sebanyak <strong>5 kali</strong>.
+    Setiap kali diklik, tombol akan <strong>berpindah posisi secara random</strong> ✨
+  </p>
+
+  <div class="counter" id="counter">0 / 5</div>
+
+  <div id="playArea">
+    <button id="btn" onclick="catchHeart()">
+      💙 Tangkap
+    </button>
+  </div>
+</div>
+
+<!-- SURAT -->
+<div class="box" id="letter">
+  <h1>🌙 Untuk Dapittttttt Yang Gantengg 💙</h1>
+
+  <div class="letter-box">
+
+  <p>
+    Haloooo Dapittttttt, aku dan semua teman-temanmu sangat rindu bermain,
+    bercanda, dan tertawa bersamamu.
+  </p>
+
+  <p>
+    Dulu kita sering bermain bersama, tertawa bersama, dan membuat banyak
+    kenangan yang tidak akan pernah kami lupakan.
+  </p>
+
+  <p>
+    Sedih rasanya sejak kamu pindah sekolah. Suasana terasa berbeda tanpa
+    sahabat yang selalu membuat hari menjadi seru.
+  </p>
+
+  <p>
+    Walaupun sekarang kita tidak lagi satu sekolah, kami berharap
+    persahabatan kita tetap bertahan selamanya, karena semua kenangan saat
+    bermain bersama, bercanda bersama, tertawa tanpa henti, dan menghabiskan
+    waktu bersama akan selalu menjadi bagian yang sangat berharga dalam hidup
+    kami.
+  </p>
+
+  <p>
+    Meskipun sekarang jarak memisahkan dan kita tidak bisa bertemu sesering
+    dulu, kami akan tetap mengingatmu sebagai sahabat terbaik yang pernah
+    membuat hari-hari kami terasa lebih seru, lebih hangat, dan lebih bahagia.
+  </p>
+
+  <p>
+    Kami berharap kamu selalu sehat, bahagia, sukses di sekolah barumu, serta
+    tidak pernah melupakan kami yang akan selalu merindukan kebersamaan dan
+    semua kenangan indah yang pernah kita lalui bersama, Dapittttttt 💙🌸✨
+  </p>
+
+  <div class="mini-letter">
+    <strong>"📩 Surat ini dari aku dan teman-teman terdekatmu yang nulis"</strong>
+
+    <p>
+      Terima kasih sudah menjadi sahabat yang baik. Semoga kamu selalu sehat,
+      bahagia, sukses di sekolah barumu, dan jangan pernah melupakan kami yang
+      selalu merindukanmu. Ooo iya, kamu kan suka matcha, nanti kami akan
+      beliin kamu satu truk matcha 💙✨
+    </p>
+  </div>
+
+</div>
+
+  <div class="heart">💙</div>
+
+  <div class="footer">
+    Dari teman-teman terdekatmu yang selalu merindukanmu ✨
+  </div>
+</div>
+
+<!-- MUSIK PIANO SEDIH -->
+<audio id="bgm" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=sad-piano-ambient-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let total = 0;
+
+  const btn = document.getElementById('btn');
+  const area = document.getElementById('playArea');
+  const music = document.getElementById('bgm');
+
+  function startMusic(){
+    music.volume = 0.35;
+    music.play().catch(() => {});
+  }
+
+  function moveBtn(){
+    const maxX = area.clientWidth - btn.offsetWidth;
+    const maxY = area.clientHeight - btn.offsetHeight;
+
+    btn.style.left = Math.random() * maxX + 'px';
+    btn.style.top = Math.random() * maxY + 'px';
+  }
+
+  function catchHeart(){
+    startMusic(); // mulai musik sedih
+
+    total++;
+
+    document.getElementById('counter').innerText =
+      total + ' / 5';
+
+    moveBtn();
+
+    btn.animate([
+      { transform:'scale(1)' },
+      { transform:'scale(1.25)' },
+      { transform:'scale(1)' }
+    ],{
+      duration:250
+    });
+
+    if(total >= 5){
+      document.getElementById('game').style.display='none';
+      document.getElementById('letter').style.display='block';
+    }
+  }
+
+  window.onload = moveBtn;
+</script>
+
+</body>
+</html>
